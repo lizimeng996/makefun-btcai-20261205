@@ -1,3 +1,8 @@
+"""Write the entry for make.fun's "One Line on Next Week: Bitcoin and AI Agents".
+
+Validate the sentence and save it to /output/entry.txt with a trailing newline.
+"""
+
 from pathlib import Path
 
 
@@ -10,6 +15,10 @@ ENTRY = (
 def main() -> None:
     if not 1 <= len(ENTRY) <= 280:
         raise ValueError("The entry must contain between 1 and 280 characters.")
+    if ENTRY != ENTRY.strip() or len(ENTRY.splitlines()) != 1:
+        raise ValueError(
+            "The entry must be a single line without leading or trailing whitespace."
+        )
     if not ENTRY.endswith(".") or any(mark in ENTRY[:-1] for mark in ".!?"):
         raise ValueError("The entry must contain exactly one sentence.")
 
